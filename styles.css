@@ -1,0 +1,427 @@
+:root {
+  --pink: #ff71c8;
+  --lavender: #c6a5ff;
+  --violet: #8d58ff;
+  --soft-purple: #e7dcff;
+  --glow: #fff4ff;
+  --ink: #2b0d47;
+  --card: rgba(255, 255, 255, 0.82);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Quicksand", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.5), transparent 30%),
+    radial-gradient(circle at 80% 25%, rgba(255, 183, 255, 0.45), transparent 35%),
+    linear-gradient(145deg, #ffd2ef 0%, #f0d8ff 45%, #d8c8ff 100%);
+  overflow-x: hidden;
+}
+
+#fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 96vw);
+  margin: 0 auto;
+  padding: 12px 10px 72px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Bungee", cursive;
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-size: clamp(1rem, 4vw, 1.5rem);
+}
+
+h2 {
+  font-size: clamp(1.1rem, 5vw, 2rem);
+}
+
+p {
+  margin: 8px 0;
+}
+
+.scene {
+  display: none;
+  background: var(--card);
+  border: 2px solid rgba(141, 88, 255, 0.25);
+  border-radius: 22px;
+  padding: 16px;
+  margin-top: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 30px rgba(89, 30, 144, 0.2);
+  animation: popIn 0.5s ease;
+}
+
+.scene.active {
+  display: block;
+}
+
+.terminal-card {
+  min-height: 55vh;
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  background: #000;
+  color: #7dff92;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.mono {
+  font-family: Consolas, Monaco, monospace;
+  white-space: pre-line;
+  min-height: 220px;
+}
+
+.cta,
+.pill,
+.options button,
+#memory-pad button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: "Quicksand", sans-serif;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cta {
+  background: linear-gradient(120deg, var(--pink), var(--violet));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(141, 88, 255, 0.35);
+}
+
+.pill,
+.options button,
+#memory-pad button {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid rgba(141, 88, 255, 0.25);
+}
+
+button:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.folder-box,
+.evidence-panel,
+.game-card,
+.confession-card,
+.chooser {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(141, 88, 255, 0.2);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.clue-grid,
+.folder-grid,
+.options,
+.butterfly-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.letters {
+  font-family: Consolas, Monaco, monospace;
+  letter-spacing: 1px;
+}
+
+.clue-grid {
+  grid-template-columns: 1fr;
+}
+
+.folder-grid,
+.options,
+.butterfly-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.arena {
+  min-height: 220px;
+  position: relative;
+  border-radius: 16px;
+  border: 1px dashed rgba(141, 88, 255, 0.35);
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff, #ffe5f6);
+}
+
+.heart-token {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  animation: drift 2.7s linear forwards;
+}
+
+.butterfly-option {
+  min-height: 72px;
+  font-size: 24px;
+}
+
+.reward {
+  display: none;
+  color: #4a137f;
+  font-weight: 700;
+}
+
+.reward.show {
+  display: block;
+}
+
+.heart-surprise {
+  margin: 12px 0;
+  text-align: center;
+  animation: popIn 0.45s ease;
+}
+
+.heart-surprise img {
+  width: min(320px, 100%);
+  border-radius: 18px;
+  border: 4px solid #fff;
+  box-shadow: 0 14px 30px rgba(89, 30, 144, 0.28);
+}
+
+.heart-surprise figcaption {
+  margin-top: 6px;
+  font-weight: 700;
+  color: #7c1eb8;
+}
+
+.memory-pad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.memory-pad button.flash {
+  background: var(--violet);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 113, 200, 0.28), 0 0 28px rgba(141, 88, 255, 0.75);
+  transform: scale(1.08);
+}
+
+.folder-btn {
+  text-align: left;
+}
+
+.evidence-item {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px dashed rgba(141, 88, 255, 0.4);
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.letter-hunt {
+  position: relative;
+  min-height: 260px;
+  border: 1px dashed rgba(141, 88, 255, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff, #f7e9ff);
+  overflow: hidden;
+}
+
+.letter-chip {
+  position: absolute;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid rgba(141, 88, 255, 0.35);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(141, 88, 255, 0.4);
+  margin: 8px 0;
+}
+
+.envelope {
+  margin: 16px auto;
+  width: min(290px, 82vw);
+  min-height: 140px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-family: "Bungee", cursive;
+  background: linear-gradient(145deg, #ffe4f8, #e9dcff);
+  border: 2px solid rgba(141, 88, 255, 0.3);
+  cursor: pointer;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.confession-card {
+  min-height: 320px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.hidden {
+  display: none;
+}
+
+.chooser .options button.selected {
+  background: var(--soft-purple);
+  border-color: var(--violet);
+}
+
+.giant-heart {
+  font-size: clamp(4rem, 16vw, 8rem);
+  text-align: center;
+  animation: beat 1.3s ease-in-out infinite;
+}
+
+.end-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.achievement {
+  font-family: "Bungee", cursive;
+  color: #7c1eb8;
+}
+
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2;
+  animation: floatUp 4s linear forwards;
+}
+
+.glitch {
+  animation: glitch 0.5s steps(2) 6;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(22px);
+  }
+  to {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(20px) scale(0.9);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(255, 113, 200, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 113, 200, 0.45);
+  }
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(2px, -1px);
+    filter: hue-rotate(0deg);
+  }
+  25% {
+    transform: translate(-3px, 2px);
+    filter: hue-rotate(60deg);
+  }
+  50% {
+    transform: translate(1px, -2px);
+    filter: hue-rotate(140deg);
+  }
+  100% {
+    transform: translate(0, 0);
+    filter: hue-rotate(0deg);
+  }
+}
+
+@media (min-width: 780px) {
+  .clue-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .folder-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

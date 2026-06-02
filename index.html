@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff6cc8" />
+  <title>The Case of the Missing Message</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee:wght@400&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <main id="app" class="app-shell">
+    <header class="top-bar">
+      <h1>The Case of the Missing Message</h1>
+      <button id="toggle-music" class="pill">Play Romantic Music</button>
+    </header>
+
+    <section id="scene-opening" class="scene active">
+      <div class="terminal-card">
+        <p class="mono" id="terminal-output"></p>
+        <button id="continue-anyway" class="cta">Continue Anyway</button>
+      </div>
+    </section>
+
+    <section id="scene-ch1" class="scene">
+      <h2>Chapter 1: The Investigation</h2>
+      <p class="lead">Mission: Find out who likes Novie.</p>
+      <div class="folder-box">Totally_Not_A_Crush.zip</div>
+      <div class="clue-grid" id="clue-grid"></div>
+      <button id="to-trials" class="cta" disabled>Proceed to Chapter 2</button>
+    </section>
+
+    <section id="scene-ch2" class="scene">
+      <h2>Chapter 2: The Trials</h2>
+      <p class="lead">Complete all 3 mini challenges to continue.</p>
+
+      <article class="game-card" id="game-hearts">
+        <h3>Game 1: Catch 20 Hearts</h3>
+        <p>Tap the floating hearts to reach 20.</p>
+        <div class="score">Hearts: <span id="heart-score">0</span>/20</div>
+        <div id="heart-arena" class="arena"></div>
+        <figure id="heart-surprise" class="heart-surprise hidden">
+          <img src="Screenshot 2026-06-02 212036.png" alt="Surprise reward photo" />
+          <figcaption>Boom hahahaha</figcaption>
+        </figure>
+        <p class="reward" id="reward-heart">Reward: Fun Fact: Someone has checked your profile more times than necessary.</p>
+      </article>
+
+      <article class="game-card" id="game-butterfly">
+        <h3>Game 2: Find the Hidden Butterfly</h3>
+        <p>All tiles look the same. Tap flowers until you find the hidden butterfly.</p>
+        <div class="score">Lives: <span id="butterfly-lives">3</span>/3</div>
+        <div id="butterfly-grid" class="butterfly-grid"></div>
+        <p class="reward" id="reward-butterfly">Reward: Fun Fact: Someone gets happy whenever you reply.</p>
+      </article>
+
+      <article class="game-card" id="game-memory">
+        <h3>Game 3: Memory Challenge</h3>
+        <p>Watch the sequence, then tap buttons in order.</p>
+        <button id="start-memory" class="pill">Start Sequence</button>
+        <div id="memory-pad" class="memory-pad">
+          <button data-pad="0">A</button>
+          <button data-pad="1">B</button>
+          <button data-pad="2">C</button>
+          <button data-pad="3">D</button>
+        </div>
+        <p id="memory-status" class="status">Status: Waiting</p>
+        <p class="reward" id="reward-memory">Reward: Fun Fact: Someone had a crush on you before you even started talking.</p>
+      </article>
+
+      <button id="to-secret-files" class="cta" disabled>Proceed to Chapter 3</button>
+    </section>
+
+    <section id="scene-ch3" class="scene">
+      <h2>Chapter 3: The Secret Files</h2>
+      <div class="folder-grid" id="folder-grid"></div>
+      <div id="evidence-panel" class="evidence-panel"></div>
+      <button id="to-password" class="cta" disabled>Proceed to Chapter 4</button>
+    </section>
+
+    <section id="scene-password" class="scene">
+      <h2>Chapter 4: The Final Password</h2>
+      <p>Collect the scrambled hidden letters, then enter the password.</p>
+      <p class="letters" id="letters-progress">Letters Found: </p>
+      <div id="letter-hunt" class="letter-hunt"></div>
+      <label for="password-input">Password:</label>
+      <input id="password-input" type="text" autocomplete="off" />
+      <button id="submit-password" class="cta">Unlock Message</button>
+      <p id="password-feedback" class="status"></p>
+    </section>
+
+    <section id="scene-confession" class="scene">
+      <h2>Confidential Envelope</h2>
+      <div id="envelope" class="envelope">Open Envelope</div>
+      <article id="confession-card" class="confession-card hidden">
+        <p id="typewriter"></p>
+      </article>
+      <button id="to-plot-twist" class="cta hidden">Continue</button>
+    </section>
+
+    <section id="scene-ch5" class="scene">
+      <h2>Chapter 5: Plot Twist</h2>
+      <p class="lead">Okay enough drama.</p>
+      <p class="lead">Let's talk about something more important.</p>
+      <p class="lead">Food.</p>
+      <button id="to-date-builder" class="cta">Proceed to Chapter 6</button>
+    </section>
+
+    <section id="scene-ch6" class="scene">
+      <h2>Chapter 6: Date Builder</h2>
+      <p>Create Your Own Date</p>
+      <div class="chooser">
+        <h3>What are we doing?</h3>
+        <div class="options" id="activity-options"></div>
+      </div>
+      <div class="chooser">
+        <h3>Choose food</h3>
+        <div class="options" id="food-options"></div>
+      </div>
+      <div class="chooser">
+        <h3>Choose mood</h3>
+        <div class="options" id="mood-options"></div>
+      </div>
+      <button id="generate-date" class="cta">Generate Date Plan</button>
+      <p id="date-result" class="result"></p>
+      <button id="to-final" class="cta" disabled>Proceed to Final Ending</button>
+    </section>
+
+    <section id="scene-final" class="scene">
+      <h2>Final Ending</h2>
+      <div class="giant-heart">❤</div>
+      <p>Whatever your answer is...</p>
+      <p>I'm glad I met you.</p>
+      <p>Thank you for being one of my favorite people.</p>
+      <p>Even if this website took an unreasonable amount of effort.</p>
+      <div class="end-buttons">
+        <button id="yes-ending" class="cta">YES 💜</button>
+        <button id="maybe-ending" class="pill">MAYBE 😊</button>
+      </div>
+      <p id="ending-message" class="result"></p>
+      <p id="achievement" class="achievement"></p>
+      <button id="restart" class="pill">Restart Adventure</button>
+    </section>
+  </main>
+
+  <audio id="bgm" loop preload="none"></audio>
+  <audio id="sfx" preload="none"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
